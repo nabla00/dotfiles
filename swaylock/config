@@ -1,0 +1,4 @@
+image=/home/phi/.config/sway/background.png
+indicator-radius=60
+font=AdwaitaMono Nerd Font
+indicator-x-position=230

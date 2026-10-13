@@ -8,20 +8,54 @@ set $browser firefox
 
 # Auto start
 
-exec playerctld
+exec playerctld daemon
 exec autotiling
 exec waybar
 
-# Decorations
+# Looks
 
 default_border pixel 2px
+default_floating_border pixel 2px
 gaps outer 2
 gaps inner 4
 
-# Wallpaper
-# output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
+output eDP-1 {
+  resolution 1920x1080@144Hz
+  scale 1
+  transform normal
+}
+output * bg ./background.png fill
+
+# Start multiple monitor config
 #
-# You can get the names of your outputs by running: swaymsg -t get_outputs
+# output HDMI-A-1 {
+#   resolution 1920x1080@144Hz
+#   position 0,-1080
+#   scale 1
+#   transform normal
+# }
+#
+# output DP-5 {
+#   resolution 1920x1080@144Hz
+#   position 1920,-1080
+#   scale 1
+#   transform normal
+# }
+#
+# output eDP-1 {
+#   resolution 1920x1080@144Hz
+#   position 0,0
+#   scale 1
+#   transform normal
+# }
+#
+# workspace 1 output eDP-1
+# workspace 2 output HDMI-A-1
+# workspace 3 output DP-5
+#
+# End multiple monitor config
+
+seat seat0 xcursor_theme "capitaine-cursors-light" 24
 
 # Idle configuration
 exec swayidle -w \
@@ -39,7 +73,9 @@ input type:touchpad {
 }
 
 input type:keyboard {
-    xkb_layout "tr"
+    xkb_layout "tr,tr"
+    xkb_variant ",f"
+    xkb_options "grp:win_space_toggle"
     xkb_numlock enabled
 }
 
@@ -51,66 +87,76 @@ input type:pointer {
 # Read `man 5 sway-input` for more information about this section.
 
 # Key bindings
+#
+# Bindings use bindcode (physical key positions) so they stay the same
+# across keyboard layouts. Keycode reference (xkb/evdev):
+#   1-9 = 10-18, 0 = 19, minus = 20
+#   q = 24, w = 25, e = 26, t = 28
+#   a = 38, d = 40, f = 41, l = 46, c = 54
+#   space = 65
+#   Up = 111, Left = 113, Right = 114, Down = 116
+# Media/brightness/Print keys are left as bindsym: they produce the same
+# keysym on every layout, so they don't need to be keycode-based.
 
-bindsym $mod+Shift+l exec swaylock
+bindcode $mod+Shift+46 exec swaylock
 
-bindsym Ctrl+Alt+t exec $term
-bindsym $mod+d exec $menu
-bindsym $mod+w exec $browser
+bindcode Ctrl+Alt+28 exec $term
+bindcode $mod+40 exec $menu
+bindcode $mod+25 exec $browser
 
-bindsym $mod+q kill
+bindcode $mod+24 kill
 
 floating_modifier $mod normal
 
-bindsym $mod+Shift+c reload
-bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit?' -B 'Yes' 'swaymsg exit'
+bindcode $mod+Shift+54 reload
+bindcode $mod+Shift+26 exec swaynag -t warning -m 'Exit?' -B 'Yes' 'swaymsg exit'
 
 # Moving around
 
-bindsym $mod+Left focus left
-bindsym $mod+Down focus down
-bindsym $mod+Up focus up
-bindsym $mod+Right focus right
+bindcode $mod+113 focus left
+bindcode $mod+116 focus down
+bindcode $mod+111 focus up
+bindcode $mod+114 focus right
 
-bindsym $mod+Shift+Left move left
-bindsym $mod+Shift+Down move down
-bindsym $mod+Shift+Up move up
-bindsym $mod+Shift+Right move right
+bindcode $mod+Shift+113 move left
+bindcode $mod+Shift+116 move down
+bindcode $mod+Shift+111 move up
+bindcode $mod+Shift+114 move right
 
 # Workspaces
 
-bindsym $mod+1 workspace number 1
-bindsym $mod+2 workspace number 2
-bindsym $mod+3 workspace number 3
-bindsym $mod+4 workspace number 4
-bindsym $mod+5 workspace number 5
-bindsym $mod+6 workspace number 6
-bindsym $mod+7 workspace number 7
-bindsym $mod+8 workspace number 8
-bindsym $mod+9 workspace number 9
-bindsym $mod+0 workspace number 10
+bindcode $mod+10 workspace number 1
+bindcode $mod+11 workspace number 2
+bindcode $mod+12 workspace number 3
+bindcode $mod+13 workspace number 4
+bindcode $mod+14 workspace number 5
+bindcode $mod+15 workspace number 6
+bindcode $mod+16 workspace number 7
+bindcode $mod+17 workspace number 8
+bindcode $mod+18 workspace number 9
+bindcode $mod+19 workspace number 10
 
 # Move focused container to workspace
-bindsym $mod+Shift+1 move container to workspace number 1
-bindsym $mod+Shift+2 move container to workspace number 2
-bindsym $mod+Shift+3 move container to workspace number 3
-bindsym $mod+Shift+4 move container to workspace number 4
-bindsym $mod+Shift+5 move container to workspace number 5
-bindsym $mod+Shift+6 move container to workspace number 6
-bindsym $mod+Shift+7 move container to workspace number 7
-bindsym $mod+Shift+8 move container to workspace number 8
-bindsym $mod+Shift+9 move container to workspace number 9
-bindsym $mod+Shift+0 move container to workspace number 10
+bindcode $mod+Shift+10 move container to workspace number 1
+bindcode $mod+Shift+11 move container to workspace number 2
+bindcode $mod+Shift+12 move container to workspace number 3
+bindcode $mod+Shift+13 move container to workspace number 4
+bindcode $mod+Shift+14 move container to workspace number 5
+bindcode $mod+Shift+15 move container to workspace number 6
+bindcode $mod+Shift+16 move container to workspace number 7
+bindcode $mod+Shift+17 move container to workspace number 8
+bindcode $mod+Shift+18 move container to workspace number 9
+bindcode $mod+Shift+19 move container to workspace number 10
 
 # Layout stuff:
 
-bindsym $mod+f fullscreen
+bindcode $mod+41 fullscreen
     
-bindsym $mod+Shift+space floating toggle
+bindcode $mod+Shift+65 floating toggle
 
-bindsym $mod+space focus mode_toggle
+bindcode $mod+65 focus mode_toggle
 
-bindsym $mod+a focus parent
+bindcode $mod+38 focus parent
 
 # Scratchpad:
 
@@ -118,11 +164,11 @@ bindsym $mod+a focus parent
 # You can send windows there and get them back later.
 
 # Move the currently focused window to the scratchpad
-bindsym $mod+Shift+minus move scratchpad
+bindcode $mod+Shift+20 move scratchpad
 
 # Show the next scratchpad window or hide the focused scratchpad window.
 # If there are multiple scratchpad windows, this command cycles through them.
-bindsym $mod+minus scratchpad show
+bindcode $mod+20 scratchpad show
 
 # Resizing containers:
 
@@ -130,25 +176,37 @@ bindsym $mod+minus scratchpad show
 # right will grow the containers width
 # up will shrink the containers height
 # down will grow the containers height
-bindsym $mod+Ctrl+Left resize shrink width 10px
-bindsym $mod+Ctrl+Down resize grow height 10px
-bindsym $mod+Ctrl+Up resize shrink height 10px
-bindsym $mod+Ctrl+Right resize grow width 10px
-
+bindcode $mod+Ctrl+113 resize shrink width 10px
+bindcode $mod+Ctrl+116 resize grow height 10px
+bindcode $mod+Ctrl+111 resize shrink height 10px
+bindcode $mod+Ctrl+114 resize grow width 10px
 
 # Utilities:
 
 # Special keys to adjust volume via PulseAudio
 bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
+bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
+
 bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -5%
 bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +5%
-bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
+
+bindsym --locked Shift+XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -1%
+bindsym --locked Shift+XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +1%
 
 # Special keys to adjust brightness via brightnessctl
 bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
 bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+bindsym --locked Shift+XF86MonBrightnessDown exec brightnessctl set 1%-
+bindsym --locked Shift+XF86MonBrightnessUp exec brightnessctl set 1%+
+
+bindsym --locked XF86AudioPlay exec playerctl play-pause
+bindsym --locked XF86AudioStop exec playerctl stop
+bindsym --locked XF86AudioNext exec playerctl next
+bindsym --locked XF86AudioPrev exec playerctl previous
 
 # Special key to take a screenshot with grim
-bindsym Print exec grim
+bindsym Print exec grim -g "$(slurp)" - | wl-copy
 
 include /etc/sway/config.d/*
+
+

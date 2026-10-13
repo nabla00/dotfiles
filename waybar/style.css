@@ -182,7 +182,7 @@ label:focus {
 }
 
 #backlight {
-    background-color: #90b1b1;
+    background-color: transparent;
 }
 
 #network {
@@ -274,8 +274,7 @@ label:focus {
 }
 
 #language {
-    background: #00b093;
-    color: #740864;
+    background: transparent;
     padding: 0 5px;
     margin: 0 5px;
     min-width: 16px;
@@ -325,3 +324,5 @@ label:focus {
 #privacy-item.audio-out {
     background-color: #0069d4;
 }
+
+

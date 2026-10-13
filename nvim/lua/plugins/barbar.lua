@@ -1,7 +1,5 @@
-return {
-  'romgrk/barbar.nvim',
-  opts = {
-    auto_hide = 1,
-    animation = false
-  }
-}
+require("barbar").setup({
+  animation = false,
+  auto_hide = true,
+  highlight_visible = false
+})

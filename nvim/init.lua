@@ -1,17 +1,18 @@
-require("config.lazy")
-require("options")
-require("keymaps")
+vim.lsp.log.set_level("debug")
 
--- Color scheme 
-vim.cmd 'colorscheme catppuccin-mocha '
+require("config.pack")
+require("config.options")
+require("config.keymaps")
+require("config.autocmds")
+require("config.completion")
 
--- Making diagnostic from lsp better
-vim.o.updatetime = 100
-vim.diagnostic.config({ virtual_text = false })
-vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
-  group = vim.api.nvim_create_augroup("float_diagnostic", { clear = true }),
-  callback = function ()
-    vim.diagnostic.open_float(nil, {focus=false})
-  end
-})
+require("lsp")
+
+require("plugins.autopairs")
+require("plugins.dashboard")
+require("plugins.treesitter")
+require("plugins.barbar")
+require("plugins.telescope")
+require("plugins.web-devicons")
+require("plugins.lualine")
 
